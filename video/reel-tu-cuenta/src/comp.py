@@ -18,7 +18,7 @@ if __name__=='__main__':
         sh.save(sys.argv[3],quality=92);print(n)
     else:
         a,b=int(sys.argv[2]),int(sys.argv[3])
-        ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','16','-profile:v','high','-g','48','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',sys.argv[4]],stdin=subprocess.PIPE)
+        ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','1080x1920','-r','24','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','medium','-crf','19','-maxrate','24M','-bufsize','48M','-profile:v','high','-g','48','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',sys.argv[4]],stdin=subprocess.PIPE)
         with Pool(4) as p:
             for im in p.imap(one,[(f,'ov') for f in range(a,b)],chunksize=4): ff.stdin.write(im.tobytes())
         ff.stdin.close();ff.wait();print('ok',a,b)
