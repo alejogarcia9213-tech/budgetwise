@@ -14,7 +14,7 @@ body{font-family:'Inter Display','Inter',sans-serif;color:#f4f8f5;-webkit-font-s
 </style><body><div id="m"></div><script>
 // [entra, sale, tamano, lineas, opciones]   *palabra* = verde ; at = cuadro en que entra cada linea
 const S=[
-[0,60,100,["¿Tu primer *millón*","sin saber de bolsa?"],{hold:1}],
+[0,60,100,["¿Tu primer *millón*","sin saber de bolsa?"],{hold:1,x:6}],
 [60,120,108,["Empieza con","*una* moneda."],{at:[0,9]}],
 [120,180,108,["Solo necesitas","un *hábito:*"]],
 [180,240,108,["invertir *cada* *mes.*","Pase lo que pase."],{at:[0,16]}],
@@ -56,7 +56,7 @@ async function init(){C=await (await fetch('/build/cont.json')).json();
  await document.fonts.ready;await Promise.all([...document.images].map(x=>x.decode()));
  return E.map(e=>{e.d.style.display='block';const w=Math.max(...[...e.d.querySelectorAll('.h>div')].map(l=>[...l.children].reduce((s,x)=>s+x.offsetWidth,0)));e.d.style.display='none';return [e.a,w]}).filter(x=>x[1]>912)}
 const LAND=[-20,15,30,45,60,67.5,75,82.5,90,97.5,105,112.5];
-function seek(f){let sig='';for(const e of E){const on=f>=e.a&&f<e.b;e.d.style.display=on?'block':'none';if(!on)continue;const g=f-e.a,out=e.o.end?0:cl((g-(e.b-e.a-5))/5);
+function seek(f){let sig='';for(const e of E){const on=f>=e.a&&f<e.b;e.d.style.display=on?'block':'none';if(!on)continue;const g=f-e.a,out=e.o.end?0:cl((g-(e.b-e.a-5-(e.o.x||0)))/5);
   if(e.o.c){const q=C[f];document.getElementById('c'+e.i).innerHTML=`Año ${q[0]} &nbsp;<span class="g">$${q[1]}</span>`;sig+=q}
   for(const [x,s,w] of e.A){const k=eo((g-s)/(w?11:14)),o=(w?cl((g-s)/7):k)*(1-out),bl=(1-k)*(w?14:6)+out*8;let sc=1;
    if(x.id=='btn'){const t=(g-45)%60;if(g>45&&t<14)sc=1-.055*Math.sin(Math.PI*t/14)} // pulsacion
