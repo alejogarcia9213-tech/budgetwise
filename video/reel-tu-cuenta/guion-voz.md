@@ -4,8 +4,8 @@ Voz prevista: Alejo-Español, `[Colombian Spanish accent]`, +5 %. Cada plano dur
 
 | Entra | Frase | Car./s |
 |---|---|---|
-| 0.0 s | No tienes que saber de bolsa... | 12 |
-| 2.5 s | ...para construir tu primer millón. | 14 |
+| 0.0 s | ¿Tu primer millón sin saber de bolsa? | 15 |
+| 2.5 s | Empieza con una moneda. | 9 |
 | 5.0 s | Solo necesitas un hábito: | 10 |
 | 7.5 s | invertir cada mes. Pase lo que pase. | 14 |
 | 10.0 s | ¿Y me das a mí tu dinero? No. | 12 |

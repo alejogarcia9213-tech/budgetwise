@@ -2,7 +2,7 @@
 import fs from 'fs'; import * as T from 'three'; import opentype from 'opentype.js'; import {SVGLoader} from 'three/addons/loaders/SVGLoader.js';
 const F='/usr/share/fonts/opentype/inter/'; const load=n=>{const b=fs.readFileSync(F+n);return opentype.parse(b.buffer.slice(b.byteOffset,b.byteOffset+b.length))};
 const fonts={xb:load('InterDisplay-ExtraBold.otf'),sb:load('InterDisplay-SemiBold.otf')};
-const items=[['mi','MI CUENTA','sb',.06,.10,.012],['tu','TU CUENTA','sb',.06,.10,.012],['mill','$1.000.000','xb',-.02,.16,.014],['vos','≡','xb',0,.2,.02]];
+const items=[['mi','MI CUENTA','sb',.06,.10,.012],['tu','TU CUENTA','sb',.06,.10,.012],['mill','$1.000.000','xb',-.02,.16,.014],['n1','$1.','xb',-.02,.24,.016],['n2','000.','xb',-.02,.24,.016],['n3','000','xb',-.02,.24,.016]];
 const out={};
 for(const [id,s,f,ls,depth,bev] of items){const font=fonts[f];let x=0;const pos=[],nor=[];
  const gl=font.stringToGlyphs(s);gl.forEach((g,i)=>{const p=g.getPath(x,0,1);const sp=new T.ShapePath();

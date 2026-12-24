@@ -14,8 +14,8 @@ body{font-family:'Inter Display','Inter',sans-serif;color:#f4f8f5;-webkit-font-s
 </style><body><div id="m"></div><script>
 // [entra, sale, tamano, lineas, opciones]   *palabra* = verde ; at = cuadro en que entra cada linea
 const S=[
-[0,60,108,["No tienes que","saber de *bolsa*"],{hold:1}],
-[60,120,108,["para construir","tu primer *millón.*"]],
+[0,60,100,["¿Tu primer *millón*","sin saber de bolsa?"],{hold:1}],
+[60,120,108,["Empieza con","*una* moneda."],{at:[0,9]}],
 [120,180,108,["Solo necesitas","un *hábito:*"]],
 [180,240,108,["invertir *cada* *mes.*","Pase lo que pase."],{at:[0,16]}],
 [240,300,108,["¿Y me das a mí","tu dinero?","*No.*"],{at:[0,5,30]}],
@@ -36,7 +36,7 @@ const S=[
 [1140,1200,94,["Tú pones $216.000.","El *tiempo,* el resto."],{at:[0,20],pa:14,f:"Simulación: $600/mes durante 30 años al 9 % anual hipotético,<br>sin impuestos ni inflación. No es una promesa de rentabilidad."}],
 [1200,1260,112,["Mi estrategia.","Tu *disciplina.*"],{at:[0,18]}],
 [1260,1320,76,["Mi *propio* *dinero* va en","las mismas operaciones."],{at:[10,18],top:1296,tag:1}],
-[1320,1441,96,["*@AlejandroGarciaO*"],{at:[4],top:1150,k:"Cópiame en eToro",btn:"Copiar mi portafolio",p:"Desde $200. Sin costo extra por copiar.",pa:20,logo:1,end:1,f:"Invertir implica riesgo de pérdida. Rentabilidades pasadas no garantizan<br>resultados futuros. Aplican spreads y comisiones de eToro."}]];
+[1320,1441,60,["*@AlejandroGarciaOProInvestor*"],{at:[4],top:1150,k:"Cópiame en eToro",btn:"Copiar mi portafolio",p:"Desde $200. Sin costo extra por copiar.",pa:20,logo:1,end:1,f:"Invertir implica riesgo de pérdida. Rentabilidades pasadas no garantizan<br>resultados futuros. Aplican spreads y comisiones de eToro."}]];
 let C={},E=[];const cl=x=>Math.min(1,Math.max(0,x)),eo=x=>1-Math.pow(1-cl(x),4);
 async function init(){C=await (await fetch('/build/cont.json')).json();
  S.forEach(([a,b,sz,L,o={}],i)=>{const d=document.createElement('div');d.className='s';if(o.top)d.style.top=o.top+'px';const A=[];

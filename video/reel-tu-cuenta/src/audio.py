@@ -44,8 +44,12 @@ for k in range(int((1320-420)/7.5)):
 for i,(f,n) in enumerate([(0,74),(30,81),(60,77),(90,81),(120,82),(150,77),(180,84),(210,81),(1260,81),(1290,84),(1320,89),(1335,84),(1350,81),(1380,77)]): put(mus,bell(n,2.4,1.1),f,.11,.3*(-1)**i)
 # ---- efectos
 def fx(x,f,g=1.,pan=0.,w=.35): put(dry,x,f,g,pan);put(wet,x,f,g*w,pan)
-t=T(2.4);sh=sum(np.sin(2*np.pi*fr*t+i)*a for i,(fr,a) in enumerate(((3150,.5),(4712,.3),(6380,.2))))*(.5+.5*np.sin(2*np.pi*(3+3*t)*t))*np.sin(np.pi*t/2.4)**2;fx(sh,2,.035,0,1.)
-fx(coin(2350,1.8,.8),0,.30,0,.9);fx(whoosh(.8,900,6000),20,.10)
+# golpe del millon: impacto en el cuadro 3, monedas al aire, tiempo casi detenido y suelta
+fx(thud(41,2.2),3,1.15,0,.8);fx(thud(95,.3),3,.55);fx(hp(rng.normal(size=int(.5*SR))*np.exp(-T(.5)/.05),700),3,.16,0,.7);fx(coin(2350,2.2,.8),3,.30,0,1.)
+for k in range(26): fx(coin(rng.uniform(2500,5200),.4),3.5+k*.42+rng.random(),.13*(1-k/40),rng.uniform(-.8,.8),.6)
+t=T(1.9);fr=1400*np.exp(-t/.5)+180;sd=np.sin(2*np.pi*np.cumsum(fr)/SR)*np.exp(-t/.7)*np.minimum(1,t/.05);fx(sd,8,.07,0,1.)
+t=T(1.7);sh=sum(np.sin(2*np.pi*q*t+i)*a_ for i,(q,a_) in enumerate(((3150,.5),(4712,.3),(6380,.2))))*(.5+.5*np.sin(2*np.pi*5*t))*np.sin(np.pi*t/1.7)**2;fx(sh,12,.045,0,1.)
+fx(whoosh(.85,250,5000,.86),42,.30,0,.4);fx(thud(60,.5),60,.35)
 # disco de Euler: golpes cada vez mas rapidos
 a=1.28;ph=0.;last=0
 for i in range(47*24):

@@ -17,7 +17,9 @@ T3=text3d('../build/text3d.json')
 q=400;ME=dict(floor=mesh([[-q,0,-q],[q,0,-q],[q,0,q],[-q,0,q]],[[0,1,0]]*4,[[0,2,1],[0,3,2]]),coin=mesh(*coin()),
  box=mesh(*rbox(3.6,2.0,3.6,.09,top=False)),lid=mesh(*rbox(3.6,.09,3.6,.044)),plate=mesh(*rbox(3.9,.16,3.9,.05)),rim=mesh(*rbox(3.72,.07,.07,.02)),
  bar=mesh(*rbox(.62,14,.62,.05)),cap=mesh(*rbox(1,1,1,.12)),ball=mesh(*lathe([(arc(0,0,1,pi/2,-pi/2,24),False)],48)),
- mi=mesh(*T3['mi'][:3]),tu=mesh(*T3['tu'][:3]),mill=mesh(*T3['mill'][:3]))
+ mi=mesh(*T3['mi'][:3]),tu=mesh(*T3['tu'][:3]),mill=mesh(*T3['mill'][:3]),
+ n1=mesh(*T3['n1'][:3]),n2=mesh(*T3['n2'][:3]),n3=mesh(*T3['n3'][:3]))
+_bd,_br=coin(True);ME['coinb'],ME['bars']=mesh(*_bd),mesh(*_br)
 # tarjeta retrato
 def load_photo():
     p='../assets/foto.jpg'
@@ -61,20 +63,46 @@ def drop(t,h=6.,g=150.): # altura sobre el reposo; t en s, aterriza en 0
     if t<T: return v*t-.5*g*t*t
     return 0.
 
-# ---------- A: la moneda ----------
+LIT=.14
+def hero(s,X,body=SILVER,lit=LIT): # moneda de marca: cuerpo plateado y las tres barras encendidas en verde
+    s.add('coinb',s.mat(body,rough=.19),X)
+    if body is SILVER: s.add('bars',s.mat(GREENL,1,.24,emit=np.array(GREENL)*lit+[0,0,.004]),X)
+    else: s.add('bars',s.mat(SILVER,rough=.19),X)
+# ---------- A: el millon cae y luego queda una moneda ----------
+EM=2.05;ROW=.80*EM;HIT=3
+def slow(f): # segundos de simulacion desde el golpe: explosion, tiempo casi detenido, y suelta
+    t=0.;x=HIT
+    while x<f:
+        d=min(.25,f-x);v=1-.90*ss(HIT+4,HIT+12,x)+.75*ss(42,54,x);t+=d*v/FPS;x+=d
+    return t
+def A1(s,f):
+    s.floor(.16);t=slow(f);top=.75*(1-(f/HIT)**2) if f<HIT else 0.;g=max(0,f-HIT);jo=.10*math.exp(-g/3.)*sin(g*1.9) if f>=HIT else 0.
+    m=s.mat((.80,.86,.82),0,.32,.06,emit=(.03,.05,.036));mg=s.mat((.010,.62,.05),0,.26,.07,emit=np.array(GREENL)*.20)
+    s.add('n1',mg,T_(0,2*ROW+top+jo,-.25)@R_('y',.0)@S_(EM));s.add('n2',m,T_(.06,ROW+jo*.6,-.25)@S_(EM));s.add('n3',m,T_(-.16,.03,-.25)@S_(EM))
+    for k in range(54): # monedas que salen disparadas con el golpe
+        a=hz(k,1)*2*pi;sg=1 if k%2 else -1;sc=.26+.24*hz(k,2);x0=sg*(.7+1.7*hz(k,3));y0=[.2,ROW,2*ROW][k%3]+.2*hz(k,4);z0=.55+.5*hz(k,5)
+        vx=sg*(.6+4.2*hz(k,6));vy=2.2+6.0*hz(k,7);vz=-1.+6.*hz(k,8)
+        y=y0+vy*t-6.5*t*t;w=t*(5+9*hz(k,9));y=max(y,.1*sc)
+        sc*=max(.02,ss(0,.06,t))
+        hero(s,T_(x0+vx*t,y,z0+vz*t)@R_('y',a+w*.5)@R_('x',a*2+w)@S_(sc))
+    for k in range(46): # monedas en la mesa
+        a=(hz(k,11)-.5)*2.9;r=2.5+3.2*hz(k,12);sc=.40;hero(s,coinM(r*sin(a),TH/2*sc+max(0,sin(pi*cl(g/9)))*.5*hz(k,15)*(1 if g<9 else 0),r*cos(a)*.62-.1,yaw=hz(k,13)*6.28,tilt=.0,sc=sc))
+    e=f/BAR;sh=.16*math.exp(-g/4.) if f>=HIT else 0.;an=-.34+.60*ss(-10,64,f);R=12.7-1.6*e-.7*eo(HIT,HIT+10,f)
+    c=np.array([R*sin(an)+sh*sin(g*2.7),1.7+.5*e+sh*cos(g*3.3),R*cos(an)]);tg=np.array([0,3.30,0.]);s.cam(c,tg,.80,.05,(0,2.4,.2))
+    h=ss(38,60,f);d=tg-c;d/=np.linalg.norm(d);p0=np.array([2.3,3.9,2.5]);p1=c+d*1.0+np.array([0,-.05,0]);p=lerp(p0,p1,h**1.6);ap=ss(HIT,HIT+8,f) # la moneda que se viene a camara
+    hero(s,T_(p[0],p[1],p[2])@R_('y',an+.5-.5*h)@R_('x',pi/2+(1-h)*2.2+t*1.5)@S_(.52*max(.01,ap)))
+    s.light_to((-6+5*e,6.5,10),(0,2.6,0),2.4,3.6,WARM*6);s.light_to((7.5,5,-3),(0,2.5,0),1.,4,COOL*12);s.light_to((-8,4.5,-2.5),(0,2.5,0),.9,4,COOL*9);s.rect((0,11,-1),(3.5,0,0),(0,0,2.),WARM*4);panel(s,3.4)
+    s.env(glow=(.009,.060,.030),gd=(0,.02,-1),gp=13)
+# ---------- la moneda ----------
 # disco de Euler precalculado
 _eu=[];_ph=0.;_sp=0.
 for i in range(61*8):
     a=1.28*max(0.,1-i/8/47)**.62;_ph+=(2.3/math.sqrt(max(.02,sin(a)+.001)))*(1/8/24)*2.2*(1 if a>0 else 0);_eu.append((a,_ph))
 def A(s,f):
-    if f<BAR:
-        t=f/BAR;s.floor(.16);yaw=.95-1.5*(1-(1-t)**1.5);X=T_(0,1,0)@R_('y',yaw)@R_('x',pi/2);s.add('coin',s.mat(SILVER,rough=.19),X)
-        s.cam((.5-.9*t,1.05+.12*t,8.7-1.2*t),(0,1.80,0),.56,.075,(0,1,.25))
-        s.light_to((-6+9*t,3.2,9.5),(0,1,0),1.7,3.6,WARM*5.2);s.light_to((6.5,4,-3),(0,1,0),.7,3,COOL*12);s.light_to((-7,2.5,-2.),(0,1,0),.6,3,COOL*8);s.rect((0,9,-1),(3.5,0,0),(0,0,2.),WARM*4);panel(s,1.8)
-        s.env(glow=(.008,.046,.024),gd=(0,.02,-1),gp=16)
+    if f<BAR: A1(s,f)
     else:
         g=f-BAR;i=min(len(_eu)-1,int(g*8));a,ph=_eu[i];s.floor(.16);y=sin(a)+cos(a)*TH/2
-        s.add('coin',s.mat(SILVER,rough=.19),coinM(0,y,0,yaw=.35*ph*.3+.5,tilt=a,ty=ph))
+        hero(s,coinM(0,y,0,yaw=.35*ph*.3+.5,tilt=a,ty=ph))
         e=g/BAR;s.cam((2.2-1.*e,3.6+.7*e,7.2-.5*e),(0,1.55-.35*e,0),.55,.055,(0,.3,.3));stackL(s);s.env(glow=(.008,.046,.024),gd=(0,-.12,-1),gp=12)
 def stackL(s,y=0):
     s.light_to((-4.5,5+y,6),(0,.6+y,0),2.4,2.2,WARM*6);s.light_to((6.5,3.5+y,-3),(0,1+y,0),.8,3,COOL*13);s.light_to((-6.5,3+y,-3.5),(0,1+y,0),.5,3,COOL*10);s.rect((0,10+y,-1.5),(3,0,0),(0,0,2.4),WARM*5)
@@ -86,7 +114,7 @@ def B(s,f):
         d=drop((f-l)/FPS,h=9.)
         if d>90: continue
         yw=hz(k,3)*6.28 if k else _eu[-1][1]*.105+.5;ox,oz=((hz(k,1)-.5)*.09,(hz(k,2)-.5)*.09) if k else (0,0)
-        s.add('coin',s.mat(SILVER,rough=.19),coinM(ox,TH/2+k*TH+d,oz,yaw=yw+(min(0,f-l))*.10*(1 if k%2 else -1),tilt=min(.5,d*.05),ty=yw))
+        hero(s,coinM(ox,TH/2+k*TH+d,oz,yaw=yw+(min(0,f-l))*.10*(1 if k%2 else -1),tilt=min(.5,d*.05),ty=yw))
     n=sum(1 for l in LAND if f>=l);top=0.
     for k,l in enumerate(LAND):
         if k: top+=TH*eo(l-2,l+14,f)
@@ -247,14 +275,14 @@ def Hh(s,f): # 0..240
     if f<60: # dos monedas que se encuentran
         e=eo(-14,30,f,3);gap=1.02+1.6*(1-e);y1=-1.5*(1-e);bob=0
         for sg,cc in((-1,SILVER),(1,GREEN)):
-            s.add('coin',s.mat(cc,1,.19),T_(sg*gap,1,0)@R_('y',sg*(.30+1.9*(1-e))-.12*f/60)@R_('x',pi/2)@R_('y',sg*(1-e)*2.))
+            hero(s,T_(sg*gap,1,0)@R_('y',sg*(.30+1.9*(1-e))-.12*f/60)@R_('x',pi/2)@R_('y',sg*(1-e)*2.),cc)
         t=f/60;s.cam((-1.2+1.9*t,1.3,13.4-.8*t),(0,2.15,0),.60,.06,(0,1,.6))
         s.light_to((-5+6*t,4,10),(0,1,0),3.2,3.,WARM*6);s.light_to((6.5,4,-3),(0,1,0),.8,3,COOL*12);s.light_to((-7,3,-3),(0,1,0),.7,3,COOL*10);s.rect((0,9,-1),(3.5,0,0),(0,0,2.),WARM*4)
     else: # retrato
         g=f-60;e=eo(0,46,g,3.2);t=g/180;yaw=-.95*(1-e)+.20-.34*t
         X=T_(0,2.17,0)@R_('y',yaw)@S_(4.2);s.add('cardb',s.mat((.45,.56,.49),1,.24),X)
         s.add('photo',s.mat((.42,.42,.42),0,.14,.025,emit=(.66,.66,.66),tex=TX),X)
-        s.add('coin',s.mat(GREEN,1,.19),T_(1.55,.62,1.75)@R_('y',-.5-.8*t)@R_('x',pi/2)@S_(.62));s.add('coin',s.mat(SILVER,1,.19),coinM(-1.75,TH*.31,1.5,yaw=.7,sc=.62));s.add('coin',s.mat(SILVER,1,.19),coinM(-1.72,TH*.93,1.47,yaw=2.7,sc=.62))
+        hero(s,T_(1.55,.62,1.75)@R_('y',-.5-.8*t)@R_('x',pi/2)@S_(.62),GREEN);hero(s,coinM(-1.75,TH*.31,1.5,yaw=.7,sc=.62));hero(s,coinM(-1.72,TH*.93,1.47,yaw=2.7,sc=.62))
         s.cam((.5-.8*t,2.25,14.4-1.0*t),(0,.72,0),.66,.05,(0,2,.2))
         s.light_to((-7,5.5,7.),(0,2,0),1.6,2.6,WARM*5);s.light_to((7,4,-3),(0,2,0),.9,3.4,COOL*13);s.light_to((-7.5,3,-4),(0,2,0),.8,3.4,COOL*11);s.rect((0,10,-1.5),(3.5,0,0),(0,0,2.),WARM*5)
     panel(s,1.3);s.env(glow=(.007,.041,.0215),gd=(0,.06,-1),gp=18)

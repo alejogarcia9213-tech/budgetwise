@@ -1,6 +1,6 @@
 # Reel "Tu cuenta, tu dinero"
 
-Corto 3D vertical (1080×1920, 24 fps, 60 s) sobre cómo funciona copiar a @AlejandroGarciaO en eToro. Sin voz; con banda sonora original.
+Corto 3D vertical (1080×1920, 24 fps, 60 s) sobre cómo funciona copiar a Alejandro en eToro (cierre con su usuario de Instagram, @AlejandroGarciaOProInvestor). Sin voz; con banda sonora original.
 
 | Archivo | Qué es |
 |---|---|

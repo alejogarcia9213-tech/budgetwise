@@ -64,15 +64,15 @@ def flip(m,):
     p,n,ix=m;q=np.array([1,-1,-1.]);return p*q,n*q,ix
 def shift(m,dy): p,n,ix=m;return p+np.array([0,dy,0]),n,ix
 TH=.2  # espesor de moneda (radio 1)
-def coin():
+def coin(parts=False):
     h=TH/2;b=.028;rim=.9;rec=.045
     top=[(arc(1-b,h-b,b,0,np.pi/2,6)+[(rim+.02,h)]+arc(rim+.02,h-.02,.02,np.pi/2,np.pi,5)+[(rim-.012,h-rec)],False),([(rim-.012,h-rec),(.5,h-rec),(0.001,h-rec)],False),([(1,-h+b),(1,h-b)],True)]
     body=lathe(top,540,reed=.006,rn=108)
     # tapa plana: normal exacta
-    bars=[(1.02,.36),(1.02,0),(1.02,-.36)];up=[body]
+    bars=[(1.02,.36),(1.02,0),(1.02,-.36)];up=[]
     for w,z in bars:
         p,n,ix=pill(w,.21,rec*.98,r=.018);up.append((p+np.array([0,h-rec,z]),n,ix))
-    up=merge(*up);return merge(up,flip(up))
+    up=merge(*up);bd=merge(body,flip(body));br=merge(up,flip(up));return (bd,br) if parts else merge(bd,br)
 def text3d(path):
     d=json.load(open(path));o={}
     for k,v in d.items():
