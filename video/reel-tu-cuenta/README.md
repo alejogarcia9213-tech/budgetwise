@@ -4,7 +4,7 @@ Corto 3D vertical (1080×1920, 24 fps, 60 s) sobre cómo funciona copiar a Aleja
 
 | Archivo | Qué es |
 |---|---|
-| `reel-tu-cuenta.mp4` | Reel final |
+| `reel-instagram.mp4` | Reel final |
 | `portada.jpg` | Portada para Instagram |
 | `audio/banda-sonora.wav` | Música y efectos por separado, para bajarla cuando entre la voz |
 | `guion-voz.md` | Frases con su segundo exacto, listas para locutar |
