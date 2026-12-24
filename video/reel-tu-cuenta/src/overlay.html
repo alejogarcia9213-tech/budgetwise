@@ -57,7 +57,7 @@ async function init(){C=await (await fetch('/build/cont.json')).json();
  return E.map(e=>{e.d.style.display='block';const w=Math.max(...[...e.d.querySelectorAll('.h>div')].map(l=>[...l.children].reduce((s,x)=>s+x.offsetWidth,0)));e.d.style.display='none';return [e.a,w]}).filter(x=>x[1]>912)}
 const LAND=[-20,15,30,45,60,67.5,75,82.5,90,97.5,105,112.5];
 function seek(f){let sig='';for(const e of E){const on=f>=e.a&&f<e.b;e.d.style.display=on?'block':'none';if(!on)continue;const g=f-e.a,out=e.o.end?0:cl((g-(e.b-e.a-5-(e.o.x||0)))/5);
-  if(e.o.c){const q=C[f];document.getElementById('c'+e.i).innerHTML=`Año ${q[0]} &nbsp;<span class="g">$${q[1]}</span>`;sig+=q}
+  if(e.o.c){const q=C[f];document.getElementById('c'+e.i).innerHTML=`<span style="opacity:.8">Año ${q[0]}</span> &nbsp;<b style="font-weight:700">$${q[1]}</b>`;sig+=q}
   for(const [x,s,w] of e.A){const k=eo((g-s)/(w?11:14)),o=(w?cl((g-s)/7):k)*(1-out),bl=(1-k)*(w?14:6)+out*8;let sc=1;
    if(x.id=='btn'){const t=(g-45)%60;if(g>45&&t<14)sc=1-.055*Math.sin(Math.PI*t/14)} // pulsacion
    x.style.opacity=o.toFixed(3);x.style.transform=`translateY(${((1-k)*(w?46:16)-out*10).toFixed(2)}px) scale(${sc.toFixed(4)})`;x.style.filter=bl>.05?`blur(${bl.toFixed(2)}px)`:'none';sig+=x.style.opacity+x.style.transform+x.style.filter}sig+=e.a}

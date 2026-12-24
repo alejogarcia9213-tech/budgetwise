@@ -251,7 +251,7 @@ def G(s,f): # 0..240
             t=(g*1.0-k/n*.80)/.20
             if t<=0: continue
             d=(1-cl(t))**2*5.;c=SILVER if k<NS[i] else GREEN
-            s.add('coin',s.mat(c,1,.2),coinM(x+(hz(i,k)-.5)*.07,(k+.5)*STEP+d,z+(hz(k,i,3)-.5)*.07,yaw=hz(i,k,9)*6.28,sc=CS))
+            hero(s,coinM(x+(hz(i,k)-.5)*.07,(k+.5)*STEP+d,z+(hz(k,i,3)-.5)*.07,yaw=hz(i,k,9)*6.28,sc=CS),c)
     aa=0.
     if f<60: # rasante sobre los primeros anios
         e=f/60;aa=ANG[0]+.10-.42*e;Rc=RR+9.4;at=ANG[0]-.12-.36*e;s.cam((Rc*sin(aa),2.3+.2*e,Rc*cos(aa)),(RR*sin(at),1.45,RR*cos(at)),.56,.06,(RR*sin(at),.3,RR*cos(at)))
@@ -259,10 +259,10 @@ def G(s,f): # 0..240
         e=ss(-12,72,f-60);a=.45-2.1*e;aa=a;R=RR+9.5+4.5*e;at=a+.10;i=int(cl(Y-2,0,29));h=NC[i]*STEP
         s.cam((R*sin(a),2.6+2.4*e,R*cos(a)),(RR*.9*sin(at),2.0+2.3*e,RR*.9*cos(at)),.62,.05,(RR*sin(at),1,RR*cos(at)))
     else:
-        e=eo(0,118,f-120,2.6);p=lerp((-25.5,5.0,-2.),(2.5,13.,64),e);p[0]+=-12*sin(pi*e);aa=math.atan2(p[0],p[2]);s.cam(p,lerp((-10,4.4,.3),(-.3,9.3,0),e),.66-.10*e,.05*(1-e)+.02,lerp((-8,4,-3),(0,2,2),e))
+        e=eo(0,118,f-120,2.6);p=lerp((-25.5,5.0,-2.),(2.5,13.,64),e);p[0]+=-12*sin(pi*e);aa=math.atan2(p[0],p[2]);s.cam(p,lerp((-10,4.4,.3),(-.3,8.0,0),e),.66-.02*e,.05*(1-e)+.02,lerp((-8,4,-3),(0,2,2),e))
     m=ss(172,196,f)
     if m>0:
-        s.add('mill',s.mat((.80,.95,.84),1,.2,emit=(.02,.10,.035)),T_(-.1,.0-3.2*(1-m),16.2)@S_(2.45,2.45,3.2))
+        s.add('mill',s.mat((.80,.86,.82),0,.32,.06,emit=(.10,.13,.11)),T_(-.1,.0-3.2*(1-m),16.2)@S_(2.95,2.95,3.6))
         s.rect((0,5.5,15),(6,0,0),(0,-.8,-.0001),WARM*0)
     s.rect((0,30,2),(13,0,0),(0,0,11),WARM*3.4,.7);s.light_to((-30,18,24),(0,5,0),7,8,WARM*4.5);s.light_to((34,24,-8),(0,7,0),4,10,COOL*8)
     panel(s,1.9,5)
